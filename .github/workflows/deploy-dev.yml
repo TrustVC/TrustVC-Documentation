@@ -60,6 +60,9 @@ jobs:
     name: Deploy docs site to S3 (Dev)
     needs: build-docs-dev
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets the job request a GitHub OIDC token to assume the AWS role
     steps:
       - name: Download docs artifact
         uses: actions/download-artifact@v4
@@ -67,11 +70,11 @@ jobs:
           name: docs-site-dev
           path: ${{ env.BUILD_DIR }}
 
-      - name: Configure AWS credentials
+      - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID_DEV }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY_DEV }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_DEV }}
+          role-session-name: trustvc-docs-dev-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Resolve target bucket
