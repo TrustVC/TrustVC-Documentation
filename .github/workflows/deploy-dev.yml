@@ -73,7 +73,7 @@ jobs:
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN_DEV }}
+          role-to-assume: ${{ secrets.AWS_TRUSTVC_ROLE_ARN_DEV }}
           role-session-name: trustvc-docs-dev-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
 
